@@ -1,4 +1,3 @@
-
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -8,6 +7,7 @@ import Trivia from './pages/Trivia.jsx'
 import PlanetExplorer from './pages/PlanetExplorer.jsx'
 import PlanetDetails from './pages/PlanetDetails.jsx'
 import BuildRocket from './pages/BuildRocket.jsx'
+import NasaDiscoveries from './pages/NasaDiscoveries.jsx'
 import './App.css'
 import { useAuth } from './context/AuthContext.jsx'
 
@@ -46,6 +46,7 @@ export default function App() {
         <Route path="/planets" element={<PlanetExplorer />} />
         <Route path="/planets/:planetName" element={<PlanetDetails />} />
         <Route path="/build-rocket" element={<BuildRocket />} />
+        <Route path="/nasa" element={<NasaDiscoveries />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
