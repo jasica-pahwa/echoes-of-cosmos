@@ -1,4 +1,3 @@
-
 import { NavLink } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle.jsx'
 
@@ -59,6 +58,10 @@ export default function Navbar() {
             Trivia
           </NavLink>
 
+          <NavLink to="/nasa" style={linkStyle}>
+            NASA Discoveries
+          </NavLink>
+
           <NavLink to="/planets" style={linkStyle}>
             Planets Exploration
           </NavLink>
@@ -73,9 +76,3 @@ export default function Navbar() {
     </header>
   )
 }
-
-
-
-
-
-
