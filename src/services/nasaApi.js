@@ -1,9 +1,10 @@
 const NASA_APOD_URL = "https://science.nasa.gov/wp-json/wp/v2/apod-basic/";
+const NASA_API_KEY = import.meta.env.VITE_NASA_API_KEY || "DEMO_KEY";
 
 export async function getAstronomyPicture(date, signal) {
   const params = new URLSearchParams({
     date,
-    api_key: "DEMO_KEY",
+    api_key: NASA_API_KEY,
   });
 
   const response = await fetch(`${NASA_APOD_URL}?${params.toString()}`, { signal });
