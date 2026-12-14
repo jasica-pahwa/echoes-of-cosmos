@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import planetImages from "../data/planetImages.js";
 import "./PlanetExplorer.css";
 
 const planets = [
@@ -54,6 +55,8 @@ export default function PlanetExplorer() {
         Journey through our solar system and discover its worlds.
       </p>
 
+      <Link className="planet-compare-link" to="/planet-comparison">⚡ Compare two planets</Link>
+
       <div className="planet-grid">
         {planets.map((planet) => (
           <Link
@@ -62,13 +65,16 @@ export default function PlanetExplorer() {
             key={planet.name}
           >
             <div
-              className="planet-orb"
-              style={{ backgroundColor: planet.color }}
-            />
+              className={`planet-orb planet-${planet.name.toLowerCase()}`}
+              style={{ '--planet-color': planet.color }}
+            >
+              <img src={planetImages[planet.name.toLowerCase()].src} alt={`${planet.name} photographed by NASA`} loading="lazy" onError={(event) => { event.currentTarget.hidden = true }} />
+            </div>
 
             <h2>{planet.name}</h2>
 
             <p>{planet.fact}</p>
+            <small className="planet-photo-credit">{planetImages[planet.name.toLowerCase()].credit}</small>
 
             <span className="explore-link">
               Explore Planet →

@@ -1,5 +1,7 @@
-import { NavLink } from 'react-router-dom'
-import ThemeToggle from './ThemeToggle.jsx'
+import { useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
+import useAuth from '../context/useAuth.js'
+import './Navbar.css'
 
 const linkStyle = ({ isActive }) => ({
   fontWeight: 700,
@@ -12,65 +14,55 @@ const linkStyle = ({ isActive }) => ({
 })
 
 export default function Navbar() {
-  return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 20,
-        background: 'rgba(27,20,100,0.82)',
-        backdropFilter: 'blur(8px)',
-        borderBottom: '1px solid var(--hairline)',
-      }}
-    >
-      <nav
-        className="wrap"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          height: 68,
-        }}
-      >
-        <NavLink
-          to="/home"
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 20,
-            fontWeight: 700,
-          }}
-        >
-          🪐 Echoes of Cosmos
-        </NavLink>
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 24,
-          }}
-        >
-          <NavLink to="/home" style={linkStyle} end>
+  function closeMenu() { setMenuOpen(false) }
+  function handleLogout() { logout(); closeMenu(); navigate('/home') }
+
+  return (
+    <header className="site-header">
+      <nav className="site-nav wrap" aria-label="Main navigation">
+        <NavLink to="/home" className="site-brand" onClick={closeMenu}>
+          <span className="brand-mark">✦</span><span>Echoes <strong>of Cosmos</strong></span>
+        </NavLink>
+        <button className="nav-menu-toggle" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? '×' : '☰'}</button>
+        <div className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
+          <NavLink to="/home" style={linkStyle} end onClick={closeMenu}>
             Home
           </NavLink>
 
-          <NavLink to="/trivia" style={linkStyle}>
-            Trivia
+          <NavLink to="/dashboard" style={linkStyle} onClick={closeMenu}>
+            Explorer Dashboard
           </NavLink>
 
-          <NavLink to="/nasa" style={linkStyle}>
+          <NavLink to="/cosmic-words" style={linkStyle} onClick={closeMenu}>
+            Cosmic Words
+          </NavLink>
+
+          <NavLink to="/nasa" style={linkStyle} onClick={closeMenu}>
             NASA Discoveries
           </NavLink>
 
-          <NavLink to="/planets" style={linkStyle}>
+          <NavLink to="/planets" style={linkStyle} onClick={closeMenu}>
             Planets Exploration
           </NavLink>
 
-          <NavLink to="/build-rocket" style={linkStyle}>
+          <NavLink to="/planet-comparison" style={linkStyle} onClick={closeMenu}>
+            Planet Showdown
+          </NavLink>
+
+          <NavLink to="/build-rocket" style={linkStyle} onClick={closeMenu}>
             Build a Rocket
           </NavLink>
 
-          <ThemeToggle />
+          <NavLink to="/badges" style={linkStyle} onClick={closeMenu}>
+            Mission Badges
+          </NavLink>
+          {user
+            ? <button className="nav-logout" type="button" onClick={handleLogout}>Log out</button>
+            : <NavLink className="nav-login" to="/login" onClick={closeMenu}>Log in</NavLink>}
         </div>
       </nav>
     </header>

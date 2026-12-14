@@ -104,10 +104,14 @@
 }
 
 .nasa-video-note {
+  display: block;
   padding: 24px;
   color: #fff;
   text-align: center;
+  text-decoration: none;
 }
+
+.nasa-video-note:hover { color: var(--meteor); }
 
 .nasa-video-note span {
   display: block;
@@ -171,6 +175,8 @@
 .nasa-error h2 {
   color: var(--star);
 }
+
+.nasa-error-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 
 .nasa-loader {
   width: 34px;

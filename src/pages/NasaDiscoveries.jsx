@@ -2,7 +2,14 @@ import { useEffect, useState } from "react";
 import { getAstronomyPicture } from "../services/nasaApi";
 import "./NasaDiscoveries.css";
 
-const today = new Date().toISOString().slice(0, 10);
+function getLocalDate(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+const today = getLocalDate();
 
 function cleanText(value = "") {
   return new DOMParser().parseFromString(value, "text/html").body.textContent || "";
@@ -21,6 +28,7 @@ export default function NasaDiscoveries() {
   const [picture, setPicture] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -46,12 +54,13 @@ export default function NasaDiscoveries() {
 
     loadPicture();
     return () => controller.abort();
-  }, [selectedDate]);
+  }, [selectedDate, retryCount]);
 
   function changeDate(days) {
-    const date = new Date(`${selectedDate}T12:00:00`);
+    const [year, month, day] = selectedDate.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
     date.setDate(date.getDate() + days);
-    setSelectedDate(date.toISOString().slice(0, 10));
+    setSelectedDate(getLocalDate(date));
   }
 
   return (
@@ -106,26 +115,32 @@ export default function NasaDiscoveries() {
           <div className="nasa-message nasa-error" role="alert">
             <h2>Signal lost</h2>
             <p>{error}</p>
-            <button className="nasa-nav-button" onClick={() => setSelectedDate(today)}>
-              Return to today
-            </button>
+            <div className="nasa-error-actions">
+              <button className="nasa-nav-button" onClick={() => setRetryCount((count) => count + 1)}>Try again</button>
+              {selectedDate !== today && <button className="nasa-nav-button" onClick={() => setSelectedDate(today)}>Return to today</button>}
+            </div>
           </div>
         )}
 
         {!loading && picture && (
           <article className="nasa-card">
             <div className="nasa-media">
-              {picture.hdurl && (
+              {picture.media_type === "image" && picture.hdurl && (
                 <img
                   src={picture.hdurl}
                   alt={cleanText(picture.alt || picture.title)}
                   loading="lazy"
                 />
               )}
+              {picture.media_type === "image" && !picture.hdurl && (
+                <a className="nasa-video-note" href={picture.permalink || picture.url} target="_blank" rel="noreferrer">
+                  Open this image on NASA ↗
+                </a>
+              )}
               {picture.media_type === "video" && (
-                <p className="nasa-video-note">
-                  <span>▶</span> Today's NASA feature is a video.
-                </p>
+                <a className="nasa-video-note" href={picture.url} target="_blank" rel="noreferrer">
+                  <span>▶</span> Open NASA’s video ↗
+                </a>
               )}
             </div>
 

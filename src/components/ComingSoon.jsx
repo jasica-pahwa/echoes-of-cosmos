@@ -2,7 +2,7 @@ const upcoming = [
   {
     emoji: '🎖️',
     title: 'Mission badges',
-    body: 'Earn a shiny badge every time you finish the trivia game or learn a new fact.',
+    body: 'Earn a shiny badge every time you launch a rocket or complete a Cosmic Words challenge.',
   },
   {
     emoji: '📜',
