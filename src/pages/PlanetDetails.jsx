@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import planetFacts from "../data/PlanetFacts.js";
+import planetImages from "../data/planetImages.js";
 import "./PlanetDetails.css";
 
 const planetColors = {
@@ -58,7 +59,7 @@ export default function PlanetDetails() {
       </Link>
 
       <div className="planet-hero">
-        <div className="hero-planet" />
+        <div className="hero-planet"><img src={planetImages[key]?.src} alt={`${planetNames.find((item) => item.toLowerCase() === key)} photographed by NASA`} onError={(event) => { event.currentTarget.hidden = true }} /></div>
 
         <div className="hero-content">
           <p className="eyebrow">COSMIC EXPLORATION / 0{planetNames.indexOf(

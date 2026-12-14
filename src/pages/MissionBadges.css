@@ -1,0 +1,19 @@
+.badges-page { min-height:78vh; padding:55px 6% 75px; color:#f4f2ff; background:radial-gradient(ellipse at top,#25245e 0%,transparent 55%),linear-gradient(145deg,#080d24,#111633 65%,#080d24); }
+.badges-heading { max-width:650px; margin:0 auto 34px; text-align:center; }
+.badges-heading .rocket-eyebrow { color:#a9b4ff; font-size:11px; font-weight:800; letter-spacing:.16em; }
+.badges-heading h1 { margin:9px 0; font-size:clamp(34px,5vw,48px); }
+.badges-heading>p:not(.rocket-eyebrow) { color:#c5c9e6; }
+.badge-count { display:inline-block; margin-top:18px; padding:9px 16px; border:1px solid #ffd16666; border-radius:30px; color:#ffe19a; background:#ffd16612; font-weight:700; }
+.badge-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; max-width:1000px; margin:auto; }
+.badge-card { position:relative; display:flex; min-height:250px; flex-direction:column; align-items:flex-start; padding:24px; overflow:hidden; border:1px solid #ffffff1c; border-radius:20px; background:linear-gradient(145deg,#1a2148,#10162f); box-shadow:0 16px 36px #0003; }
+.badge-unlocked { border-color:#ffd16670; background:radial-gradient(circle at 85% 8%,#ffd16620,transparent 38%),linear-gradient(145deg,#28264e,#131a37); }
+.badge-locked { filter:saturate(.5); }
+.badge-emblem { display:grid; width:62px; height:62px; place-items:center; border:1px solid #ffd1664a; border-radius:50%; background:#ffd16612; font-size:32px; }
+.badge-planet { margin:18px 0 3px; color:#a9b4ff; font-size:10px; font-weight:800; letter-spacing:.15em; }
+.badge-card h2 { font-size:21px; }.badge-card>p:not(.badge-planet) { margin-top:7px; color:#bbc4e2; font-size:13px; }
+.badge-state { margin-top:auto; padding-top:16px; color:#ffe19a; font-size:10px; font-weight:800; letter-spacing:.12em; }
+.badge-locked .badge-state { color:#9099bb; }
+.badge-progress-track { width:100%; height:6px; margin:12px 0 8px; overflow:hidden; border-radius:20px; background:#080f28; }
+.badge-progress-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#8d7aff,#65e1cd); transition:width .4s ease; }
+.badge-howto { color:#aeb9d7; font-size:10px; line-height:1.5; }
+.badges-back { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:32px 0 0; text-align:center; }

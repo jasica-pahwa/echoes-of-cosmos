@@ -1,10 +1,10 @@
 import './CommunitySections.css'
 
 const questions = [
-  ['What can I explore on Echoes of Cosmos?', 'Explore planet guides, discover space facts, and test what you know with space trivia.'],
+  ['What can I explore on Echoes of Cosmos?', 'Explore planet guides, discover space facts, play Cosmic Words, and launch rocket missions.'],
   ['Is this site suitable for beginners?', 'Absolutely! It is made for curious explorers, whether you are just getting started or already love astronomy.'],
   ['Can I use the site on my phone or tablet?', 'Yes. The pages adapt to smaller screens, so you can explore from a phone, tablet, or computer.'],
-  ['Are the games free to play?', 'Yes. Space trivia and the learning activities are free to explore.'],
+  ['Are the games free to play?', 'Yes. Cosmic Words and the space learning activities are free to explore.'],
 ]
 
 export default function FAQSection() {

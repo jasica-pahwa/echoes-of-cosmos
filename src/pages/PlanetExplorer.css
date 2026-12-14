@@ -18,6 +18,9 @@
   font-size: 16px;
 }
 
+.planet-compare-link { display:inline-flex; min-height:40px; align-items:center; margin:-18px 0 32px; padding:0 16px; border:1px solid #ffd36c55; border-radius:999px; color:#ffe19a; background:#ffd36c12; font-size:12px; font-weight:850; text-decoration:none; transition:transform .2s,background .2s; }
+.planet-compare-link:hover { transform:translateY(-2px); background:#ffd36c20; }
+
 .planet-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -26,25 +29,40 @@
 
 .planet-card {
   padding: 28px 18px;
-  background: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
   border: 1px solid rgba(180, 200, 255, 0.18);
   border-radius: 18px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 14px 30px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.08);
+  transition: transform 0.35s ease, border-color 0.3s ease, box-shadow .35s ease;
 }
 
 .planet-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px) rotateX(3deg);
   border-color: #8ba8ff;
+  box-shadow: 0 24px 38px rgba(0,0,0,.32), 0 0 25px rgba(105,140,255,.13);
 }
 
 .planet-orb {
-  width: 85px;
-  height: 85px;
-  margin: 0 auto 20px;
+  position:relative;
+  isolation:isolate;
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 24px;
+  overflow:visible;
   border-radius: 50%;
-  box-shadow: inset -10px -8px 18px rgba(0, 0, 0, 0.35),
-              0 0 22px rgba(120, 150, 255, 0.15);
+  background: radial-gradient(ellipse at 29% 22%, #ffffffc9 0%, #ffffff66 7%, transparent 24%), radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--planet-color), white 22%), var(--planet-color) 53%, color-mix(in srgb, var(--planet-color), black 60%) 100%);
+  box-shadow: inset -19px -12px 22px rgba(0,0,0,.66), inset 6px 5px 14px rgba(255,255,255,.34), 0 12px 20px rgba(0,0,0,.35), 0 0 30px color-mix(in srgb, var(--planet-color), transparent 70%);
+  transform: rotate(-15deg);
+  transition: transform .45s ease, filter .45s ease;
 }
+
+.planet-orb img { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; }
+.planet-orb::after { position:absolute; inset:0; border:1px solid rgba(255,255,255,.2); border-radius:50%; background:linear-gradient(145deg,rgba(255,255,255,.18),transparent 34%,rgba(0,0,0,.65)); box-shadow:inset -12px -8px 18px rgba(0,0,0,.35); content:''; pointer-events:none; }
+.planet-card:hover .planet-orb { transform:rotate(0) scale(1.1); filter:saturate(1.2); }
+.planet-earth { background:radial-gradient(ellipse at 29% 22%,#ffffffc9 0%,transparent 22%),radial-gradient(ellipse at 60% 35%,#76cb82 0 14%,transparent 15%),radial-gradient(ellipse at 33% 65%,#58b77b 0 18%,transparent 19%),radial-gradient(circle at 35% 30%,#8ce6ff,#167ac8 57%,#071d60 100%); }
+.planet-mars { background:radial-gradient(ellipse at 29% 22%,#ffffff9c 0%,transparent 22%),radial-gradient(ellipse at 60% 35%,#a7473c 0 10%,transparent 11%),radial-gradient(circle at 35% 30%,#ffc08c,#e87555 54%,#57213e 100%); }
+.planet-jupiter { background:radial-gradient(ellipse at 29% 22%,#ffffffa9 0%,transparent 22%),repeating-linear-gradient(174deg,#cf986c 0 10px,#f3d7aa 11px 19px,#a9674e 20px 28px,#f4cba0 29px 36px); }
+.planet-saturn::before { position:absolute; z-index:-1; inset:39px -27px; border:9px solid #dfc995aa; border-radius:50%; transform:rotate(-23deg) scaleY(.43); box-shadow:0 0 3px #fff2cf; content:''; }
 
 .planet-card h2 {
   margin-bottom: 10px;
@@ -56,12 +74,15 @@
   font-size: 14px;
   line-height: 1.6;
 }
+.planet-photo-credit { display:block; margin-top:12px; color:#96a7ce; font-size:10px; letter-spacing:.04em; }
 
 @media (max-width: 900px) {
   .planet-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+@media (prefers-reduced-motion: reduce) { .planet-card,.planet-orb { transition:none; } }
 
 @media (max-width: 500px) {
   .planet-explorer {
