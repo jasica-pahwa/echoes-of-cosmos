@@ -1,12 +1,11 @@
-import { createContext, useContext, useState } from 'react';
-
-const AuthContext = createContext();
+import { useState } from 'react';
+import AuthContext from './auth-context.js';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  async function login(email, password) {
+  async function login(email) {
     setLoading(true);
 
     try {
@@ -38,8 +37,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }

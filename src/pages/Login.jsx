@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import useAuth from '../context/useAuth.js'
 import './Login.css'
 
 function Login() {
@@ -11,6 +11,7 @@ function Login() {
 
   const { login, loading } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -34,10 +35,10 @@ function Login() {
 
     setError('')
 
-    login(email.trim(), password)
+    login(email.trim())
       .then((result) => {
         if (result.success) {
-         navigate('/home', { replace: true })
+         navigate(location.state?.from?.pathname || '/home', { replace: true })
         }
       })
       .catch(() => {
